@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Клуб Белых Лепестков</title>
+<style>
+:root{--ink:#24202c;--pink:#f4a4b7;--paper:#fffaf8}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+body{background:#17151c}button{font:inherit}
+#game{position:relative;width:100vw;height:100vh;overflow:hidden;background:linear-gradient(#bad2eb 0 66%,#b8c99e 66%)}
+.sky{position:absolute;inset:0 0 34%;background:linear-gradient(180deg,#8fb8de,#dceaf6)}
+.cloud{position:absolute;width:150px;height:35px;border-radius:50%;background:rgba(255,255,255,.78);filter:blur(1px)}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:65px;height:65px;left:20px;bottom:5px}.cloud:after{width:82px;height:82px;right:18px;bottom:-2px}.c1{top:11%;left:8%;transform:scale(.8)}.c2{top:16%;right:-20px;transform:scale(.55)}
+.school{position:absolute;left:-3%;bottom:34%;width:106%;height:40%;background:#eee6d7;border-top:7px solid #dac7a7;box-shadow:0 -8px 25px #65749a44}.school:before{content:"";position:absolute;left:0;right:0;top:20%;height:8%;background:#b9c6c8}.windows{position:absolute;inset:25% 4% 18%;background:repeating-linear-gradient(90deg,#7e9fab 0 46px,transparent 46px 75px);opacity:.8}.roof{position:absolute;left:-2%;top:-18%;width:104%;height:21%;background:#9aa89c;clip-path:polygon(0 48%,8% 48%,10% 28%,92% 28%,94% 48%,100% 48%,100% 100%,0 100%)}
+.tree{position:absolute;bottom:30%;width:150px;height:280px}.tree:before{content:"";position:absolute;width:18px;height:220px;left:65px;bottom:0;background:#7a6047}.tree:after{content:"";position:absolute;width:180px;height:180px;left:-15px;top:0;border-radius:48% 52% 45% 55%;background:#7fa66b;box-shadow:25px 20px 0 #91b77d,-30px 38px 0 #71985f}.tree.l{left:-30px}.tree.r{right:-45px;transform:scale(.85)}
+.flowerbed{position:absolute;bottom:0;height:34%;left:0;right:0;background:linear-gradient(165deg,#8fac78,#aec48e)}
+.titlecard{position:absolute;z-index:5;top:0;bottom:0;left:0;right:0;background:rgba(239,235,244,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:.6s}.titlecard.hidden{opacity:0;pointer-events:none}.titlecard h1{font-size:clamp(38px,7vw,78px);font-weight:400;margin:0 20px 8px;text-shadow:3px 3px 0 white}.titlecard h1 em{color:#b95d78;font-style:italic}.titlecard p{letter-spacing:.18em;text-transform:uppercase;font-size:14px}.startbtn{margin-top:28px;border:0;border-radius:999px;padding:15px 34px;background:#b95d78;color:white;font-size:18px;cursor:pointer;box-shadow:0 8px 20px #9a50644d}
+.character{position:absolute;z-index:2;bottom:-15px;left:50%;width:min(44vw,430px);height:min(72vh,720px);transform:translateX(-50%);transition:.35s;filter:drop-shadow(0 10px 12px #0002)}
+.char-svg{width:100%;height:100%;display:block}.character.left{left:20%;transform:translateX(-50%) scale(.92)}.character.right{left:80%;transform:translateX(-50%) scale(.92)}
+.hud{position:absolute;z-index:8;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px}.hud button{width:42px;height:42px;border:1px solid #ffffffaa;border-radius:50%;background:#ffffffbb;color:#4a4050;cursor:pointer;backdrop-filter:blur(6px)}
+.dialogue{position:absolute;z-index:6;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(860px,calc(100% - 28px));min-height:170px;padding:22px 28px 20px 34px;background:rgba(255,251,248,.94);border:1px solid #fff;border-radius:10px;box-shadow:0 12px 35px #28384d33;cursor:pointer;backdrop-filter:blur(8px)}
+.name{display:inline-block;margin:-40px 0 7px -12px;padding:8px 20px;border-radius:5px;background:#b95d78;color:white;font-size:17px;box-shadow:3px 3px 0 #fff}.text{font-size:clamp(17px,2.15vh,21px);line-height:1.55;white-space:pre-line}.continue{position:absolute;right:18px;bottom:12px;width:12px;height:12px;border-right:2px solid #777;border-bottom:2px solid #777;transform:rotate(45deg);animation:bob 1s infinite}@keyframes bob{50%{bottom:8px}}
+.choices{position:absolute;z-index:7;left:50%;top:42%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 40px));display:flex;flex-direction:column;gap:10px}.choice{border:1px solid #ffffffcc;border-radius:8px;background:rgba(255,255,255,.92);padding:14px 18px;text-align:left;color:#3e3545;font-size:17px;cursor:pointer;box-shadow:0 5px 18px #3d465333;transition:.15s}.choice:hover{transform:translateX(6px);background:white;border-color:#e49aaa}
+.toast{position:absolute;z-index:9;top:70px;left:50%;transform:translate(-50%,-20px);background:#3d3542;color:white;border-radius:30px;padding:9px 16px;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.character{width:58vw;height:64vh;bottom:-20px}.character.left{left:30%}.character.right{left:72%}.school{height:34%;bottom:37%}.dialogue{min-height:155px;padding:20px 20px 16px 24px}.hud button{width:38px;height:38px}.titlecard h1{font-size:42px}}
+</style></head>
+<body><main id="game">
+<div class="sky"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="school"><div class="roof"></div><div class="windows"></div></div><div class="tree l"></div><div class="tree r"></div><div class="flowerbed"></div>
+<div id="chars"></div>
+<div class="hud"><button id="save" title="Сохранить">▣</button><button id="load" title="Загрузить">↻</button></div>
+<div class="choices" id="choices"></div>
+<section class="dialogue" id="dialogue"><div class="name" id="name">Мика</div><div class="text" id="text"></div><div class="continue"></div></section>
+<div class="toast" id="toast"></div>
+<section class="titlecard" id="title"><h1>Клуб<br><em>Белых Лепестков</em></h1><p>история одной весны</p><button class="startbtn" id="start">Начать историю</button></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), chars=$('#chars');
+const palettes={mika:{hair:'#80384a',skin:'#f1c4aa',dress:'#f4f2ed',accent:'#ce7c91'},natsuki:{hair:'#73513e',skin:'#efc1a5',dress:'#b9d1cf',accent:'#7b9c9b'},yuki:{hair:'#4b405f',skin:'#edc1ad',dress:'#dcb7cd',accent:'#9b718f'}};
+function makeChar(type,which='center'){
+ const p=palettes[type];
+ return `<div class="character ${which}"><svg class="char-svg" viewBox="0 0 300 560" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="150" cy="525" rx="112" ry="20" fill="#4f5c3f" opacity=".18"/><path d="M95 302 Q150 278 205 302 L248 530H52Z" fill="${p.dress}"/><path d="M111 328L150 385 189 328 220 530H80Z" fill="#f9f8f5" opacity=".55"/><path d="M112 300Q150 335 188 300L179 384H121Z" fill="#4a4b61"/><path d="M121 270h58v70q-29 24-58 0Z" fill="${p.skin}"/><ellipse cx="150" cx="150" cy="195" rx="82" ry="105" fill="${p.hair}"/><ellipse cx="150" cy="205" rx="66" ry="82" fill="${p.skin}"/><path d="M86 195Q84 95 150 76Q218 99 215 195Q181 127 150 120Q119 127 86 195Z" fill="${p.hair}"/><path d="M87 155Q78 215 83 280L112 255L108 150Z M213 155Q222 215 217 280L188 255L192 150Z" fill="${p.hair}"/><ellipse cx="126" cy="205" rx="5" ry="7" fill="#514449"/><ellipse cx="174" cy="205" rx="5" ry="7" fill="#514449"/><path d="M135 238Q150 248 165 238" fill="none" stroke="#aa6d73" stroke-width="3" stroke-linecap="round"/><path d="M80 430Q53 393 39 349" fill="none" stroke="${p.skin}" stroke-width="22" stroke-linecap="round"/><path d="M220 430Q247 393 261 349" fill="none" stroke="${p.skin}" stroke-width="22" stroke-linecap="round"/><circle cx="150" cy="190" r="58" fill="none" stroke="#fff" opacity=".08"/><path d="M102 350l48 35 48-35" fill="none" stroke="${p.accent}" stroke-width="7"/><path d="M150 385v145" stroke="${p.accent}" stroke-width="3" opacity=".7"/></svg></div>`}
+const scenes=[
+ {name:'Мика',text:'Утро было тёплым, а ветви сакуры тихо шептались над входом в школу.
+«Ты пришёл на первый день литклуба… Я надеялась, что ты придёшь».',char:'mika',pos:'center',next:1},
+ {name:'Мика',text:'Ребята уже собрались вокруг стола. На доске написано одно слово: «рассказ».
+Что ты хочешь сделать первым?',choices:[['Помочь расставить чашки','natsuki'],['Познакомиться с Микой поближе','mika2'],['Посмотреть, что пишет Юки','yuki']]},
+ {name:'Нацуки',text:'Нацуки смотрела на тебя поверх стопки баранок.
+«Если хочешь прожить до конца дня, бери одну и садись. Литература требует силы».',char:'natsuki',pos:'right',next:'natsuki2'},
+ {name:'Мика',text:'Мика опустила глаза и поправила волосы.
+«Может, мы создадим маленькую историю вместе? Я буду рядом — не беспокойся».',char:'mika',pos:'left',next:'mika2'},
+ {name:'Юки',text:'Юки робко закрыла тетрадь, но промедление выдала рука с серебряным браслетом.
+«Твоя история уже началась. Интересно, каким будет конец?»',char:'yuki',pos:'right',next:'yuki2'}
+];
+let state={id:1};
+function showScene(id){state.id=id; const s=typeof id==='number'?scenes[id]:{natsuki:{name:'Нацуки',text:'Вы зачитали друг другу короткий текст. Нацуки насмешливо хмыкнула, но уголки её губ дрогнули.
+«Эй… это было неплохо. Для начала»,char:'natsuki',pos:'right',choices:[['Предложить создать сборник вместе','end1'],['Посмеяться над её баранками','end2']]},mika2:{name:'Мика',text:'Она достала из шкафа цветную бумагу.
+«У всех нас есть по одной тёплой мысли. Давай сложим их в звезду и не потеряем».',char:'mika',pos:'center',choices:[['Сложить звезду вместе','end1'],['Спросить о её мечте','end3']]},yuki2:{name:'Юки',text:'Юки читала вслух тихо, а за окном тени становились длиннее.
+Её слова заполняли комнату: «Иногда лучшие ответы находятся между строк».',char:'yuki',pos:'center',choices:[['Предложить прочитать до конца','end3'],['Поблагодарить за историю','end1']]},end1:{name:'Мика',text:'Вечер утекает в розовые тени. Ваш клуб ожил: листы с историями собираются в маленькую книгу.
+Концовка «Новая глава» — но самое интересное впереди.',choices:[['Прочитать заново','reset']]},end2:{name:'Нацуки',text:'Вы смеялись до того момента, когда в дверь постучали. Нацеленный на баранки паук остался в прошлом.
+Концовка «Неожиданная дружба».',choices:[['Прочитать заново','reset']]},end3:{name:'Юки',text:'За одной книгой последовала другая, и солнце скрылось за крышами.
+Концовка «Слова остаются» — не такая тихая, как казалась вначале.',choices:[['Прочитать заново','reset']]} }[id];
+chars.innerHTML='';$('#choices').innerHTML=''; if(s.char)chars.innerHTML=makeChar(s.char,s.pos); $('#name').textContent=s.name||''; $('#text').textContent=s.text||''; 
+ if(s.choices){$('.continue').style.display='none'; s.choices.forEach(([label,target])=>{const b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=e=>{e.stopPropagation();target==='reset'?showScene(0):showScene(target)};$('#choices').appendChild(b)})}else{$('.continue').style.display=''}
+ if(s.next!==undefined)$('#dialogue').dataset.next=s.next;
+}
+function advance(){const s=typeof state.id==='number'?scenes[state.id]:null;if(s&&s.next!==undefined)showScene(s.next);else if(s&&s.choices)return}
+$('#start').onclick=()=>{$('#title').classList.add('hidden');showScene(0)};$('#dialogue').onclick=()=>{if($('#choices').children.length===0){const n=$('#dialogue').dataset.next;if(n!==undefined)showScene(isNaN(n)?n:Number(n));else if(state.id===1)showScene(1)}};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1400)}
+$('#save').onclick=e=>{e.stopPropagation();localStorage.setItem('petal-save',JSON.stringify(state));toast('Прогресс сохранён')};$('#load').onclick=e=>{e.stopPropagation();const v=localStorage.getItem('petal-save');if(v){state=JSON.parse(v);$('#title').classList.add('hidden');showScene(state.id);toast('Прогресс загружен')}else toast('Сохранение не найдено')};
+</script></body></html>
