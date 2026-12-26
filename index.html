@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Докди: Литературный клуб</title>
+<style>
+:root{--pink:#ff86a8;--ink:#43294d;--paper:#fffaf7}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:#1d1322;color:var(--ink);overflow:hidden}
+#game{position:relative;width:100%;height:100%;min-height:520px;background:linear-gradient(180deg,#8bc5d8 0 58%,#ebd6c0 58%);overflow:hidden}
+.window{position:absolute;top:-2%;left:-2%;width:104%;height:63%;background:linear-gradient(160deg,#96d1e2 0 65%,#d3edf2 65%);border:12px solid #4c3a44;box-shadow:inset 0 0 0 5px #eee3df}
+.window:before,.window:after{content:"";position:absolute;background:#f7eee7}.window:before{width:12px;height:100%;left:50%}.window:after{height:12px;width:100%;top:48%}
+.cloud{position:absolute;width:150px;height:38px;border-radius:50%;background:rgba(255,255,255,.75);top:14%;left:12%;filter:blur(.5px)}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:55px;height:55px;left:25px;bottom:5px}.cloud:after{width:75px;height:75px;right:15px;bottom:-2px}.cloud.two{left:68%;top:24%;transform:scale(.7)}
+.floor{position:absolute;left:-5%;bottom:-5%;width:110%;height:43%;background:repeating-linear-gradient(90deg,#9a744f 0 105px,#b28a61 106px 210px);transform:perspective(300px) rotateX(4deg);transform-origin:bottom}
+.desk{position:absolute;left:23%;bottom:18%;width:54%;height:14%;background:#a56c50;border:7px solid #754a3d;border-radius:5px;z-index:2}.desk:before,.desk:after{content:"";position:absolute;bottom:-90%;width:8%;height:90%;background:#754a3d}.desk:before{left:8%}.desk:after{right:8%}
+.bookshelf{position:absolute;right:3%;bottom:32%;width:13%;height:39%;background:#705044;border:8px solid #563932;z-index:1}.bookshelf i{display:block;height:29%;border-bottom:7px solid #563932;background:repeating-linear-gradient(90deg,#d8a0a0 0 9px,#f1d5bc 10px 18px,#9bacc9 19px 27px)}
+.characters{position:absolute;inset:0 0 17%;z-index:3;pointer-events:none}.char{position:absolute;bottom:-2%;width:31%;height:75%;text-align:center;opacity:0;transform:translateY(22px);transition:.35s}.char.show{opacity:1;transform:translateY(0)}
+.char.left{left:-2%}.char.right{right:-2%}.char.center{left:34.5%}.head{position:absolute;width:150px;height:150px;max-width:55%;aspect-ratio:1;border-radius:48% 48% 44% 44%;background:#ffe0c9;border:4px solid rgba(80,48,65,.15);left:50%;top:12%;transform:translateX(-50%);z-index:3}
+.hair{position:absolute;left:50%;top:4%;width:180px;height:210px;max-width:68%;border-radius:46% 46% 38% 38%;transform:translateX(-50%);background:#8a4e6a;z-index:2}.hair:after{content:"";position:absolute;left:-10%;top:38%;width:120%;height:38%;background:inherit;border-radius:50%}
+.char.sayo .hair{background:#a85454}.char.nats .hair{background:#8d5b35}.char.yuri .hair{background:#744f84}.char.monika .hair{background:#9b7b2c}
+.face{position:absolute;inset:0;z-index:5}.eye{position:absolute;top:44%;width:14px;height:19px;border-radius:50%;background:#4e3b55}.eye.left{left:28%}.eye.right{right:28%}.eye:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:white;left:2px;top:2px}.mouth{position:absolute;left:50%;top:68%;width:25px;height:11px;border-bottom:3px solid #b66a78;border-radius:50%;transform:translateX(-50%)}
+.body{position:absolute;left:50%;bottom:-4%;width:210px;height:55%;max-width:78%;transform:translateX(-50%);background:linear-gradient(90deg,#f6f0df 0 18%,#c99c9d 19% 81%,#f6f0df 82%);border-radius:52% 52% 5% 5%;border:5px solid rgba(80,48,65,.12);z-index:1}.bow{position:absolute;z-index:6;top:46%;left:50%;width:34px;height:30px;background:#e76087;transform:translateX(-50%) rotate(45deg);border-radius:6px}
+.ribbon{position:absolute;z-index:4;width:50px;height:20px;background:#e76087;top:12%;left:50%;transform:translateX(-50%) rotate(-8deg);border-radius:20px}
+#ui{position:absolute;left:0;right:0;bottom:0;height:29%;z-index:10;display:flex;flex-direction:column;align-items:center;padding:12px 18px 18px}
+#name{align-self:flex-start;margin-left:calc(50% - min(46%,500px));margin-bottom:-1px;background:#f58aaa;color:white;border:3px solid #fff;padding:5px 22px;border-radius:10px 10px 0 0;font-weight:bold;letter-spacing:.5px;box-shadow:0 3px 12px #0002}
+#dialog{width:min(92%,1000px);height:104px;background:rgba(255,250,247,.96);border:4px solid #fff;box-shadow:0 8px 25px #44293455,inset 0 0 0 2px #cda9b3;border-radius:8px;padding:17px 25px;font-size:clamp(16px,2.1vh,22px);line-height:1.38;color:#49324d}
+#choices{width:min(92%,1000px);height:70px;display:flex;align-items:flex-end;gap:8px;margin-top:7px}.choice{flex:1;height:55px;border:2px solid #fff;background:rgba(86,55,94,.92);color:white;border-radius:8px;font:16px Georgia;cursor:pointer;box-shadow:0 5px 14px #0003;transition:.15s}.choice:hover{transform:translateY(-3px);background:#d66b8d}
+#hud{position:absolute;z-index:20;right:16px;top:15px;display:flex;gap:7px}.pill{background:rgba(255,250,247,.9);border:2px solid white;border-radius:20px;padding:7px 12px;color:#6a4662;font-size:13px;box-shadow:0 3px 12px #0002}
+#start,#ending{position:absolute;z-index:30;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f7b2c2d9,#a5d1dfde);backdrop-filter:blur(5px)}.panel{text-align:center;background:rgba(255,252,248,.94);border:5px solid white;border-radius:18px;width:min(580px,88%);padding:38px 28px;box-shadow:0 18px 50px #5c3d5955}.panel h1{font-size:clamp(34px,7vw,62px);margin:0 0 8px;color:#be6683}.panel h1 span{display:block;font-size:.5em;color:#6b4b74}.panel p{font-size:17px}.panel button{border:0;border-radius:30px;padding:13px 38px;background:#e87598;color:white;font:bold 17px Georgia;cursor:pointer;box-shadow:0 6px 18px #b75d7655}.panel button:hover{background:#cf5d80}
+#ending{display:none}.hidden{display:none!important}
+@media(max-width:700px){#game{min-height:430px}.window{height:58%}.floor{height:47%}.desk{width:70%;left:15%;bottom:22%}.bookshelf{width:16%;right:-2%}.char{width:38%;height:72%}.char.center{left:31%}.head{width:120px}.hair{width:145px;height:170px}.body{width:160px}.head{top:17%}#ui{height:34%;padding:8px}.choice{font-size:13px;height:48px}#dialog{height:110px;padding:12px 15px}#choices{height:58px}.pill{padding:5px 8px;font-size:11px}.ribbon{top:13%}}
+@media(max-height:560px){#ui{height:36%}.char{height:68%}#dialog{height:92px}.choice{height:48px}}
+</style></head>
+<body>
+<div id="game">
+<div class="window"><div class="cloud"></div><div class="cloud two"></div></div><div class="floor"></div><div class="desk"></div><div class="bookshelf"><i></i><i></i><i></i></div>
+<div id="hud"><span class="pill">День <b id="day">1</b>/3</span><span class="pill">♥ <b id="hearts">0</b></span></div>
+<div class="characters">
+<div id="sayori" class="char sayo left"><div class="hair"></div><div class="head"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div></div><div class="ribbon"></div><div class="body"></div><div class="bow"></div></div>
+<div id="yuri" class="char yuri right"><div class="hair"></div><div class="head"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div></div><div class="ribbon"></div><div class="body"></div><div class="bow"></div></div>
+<div id="natsuki" class="char nats center"><div class="hair"></div><div class="head"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div></div><div class="ribbon"></div><div class="body"></div><div class="bow"></div></div>
+<div id="monika" class="char monika center"><div class="hair"></div><div class="head"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div></div><div class="ribbon"></div><div class="body"></div><div class="bow"></div></div>
+</div>
+<div id="ui"><div id="name">Моника</div><div id="dialog">Добро пожаловать в Литературный клуб. Сегодня у нас особенная история.</div><div id="choices"></div></div>
+<div id="start"><div class="panel"><h1>Докди<span>Литературный клуб</span></h1><p>Три дня клубной жизни. Твои слова могут изменить финал.</p><button id="play">Начать историю</button></div></div>
+<div id="ending"><div class="panel"><h2 id="endTitle"></h2><p id="endText"></p><button id="again">Играть снова</button></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s), chars=[...document.queryAll?[]:[]]; let hearts=0,day=1,stage=0,history=[];
+const talks={
+1:[{c:'sayori',n:'Сайори',t:'Ура, ты пришёл! Обещай, что сегодня будет весело!',o:['Посмеяться вместе','Подшутить о клубе']},{c:'natsuki',n:'Нацуки',t:'Не смейти брать мои кексы без разрешения, ясно?',o:['Предложить чай','Сыграть на интерес']},{c:'yuri',n:'Юри',t:'Я подготовила сборник коротких рассказов... Для тебя тоже есть экземпляр.',o:['Прочитать вместе','Подарить закладку']}],
+2:[{c:'monika',n:'Моника',t:'Какой жанр ближе тебе: надежда, уют или тайна?',o:['Надежда','Уют','Тайна']},{c:'yuri',n:'Юри',t:'Персонаж может быть слабым — это делает его правдивым.',o:['Согласиться','Спорить мягко']},{c:'sayori',n:'Сайори',t:'Когда грустно, я всё равно улыбаюсь. Это помогает другим.',o:['Обнять за плечи','Подбодрить словами']}],
+3:[{c:'monika',n:'Моника',t:'Настала пора выбрать, в чью историю войти по-настоящему.',o:['Познать тайну Юри','Укрепить дружбу','Найти Сайори']},{c:'natsuki',n:'Нацуки',t:'Ладно… твоя помощь с книгами мне даже понравилась.',o:['Обнять её кулинарно','Предложить рисовать вместе']},{c:'sayori',n:'Сайори',t:'Если сегодня всё получится… можешь остаться навсегда?',o:['Обещать остаться','Сказать это заоблачной мечтой']}]
+};
+function showChar(id){document.querySelectorAll('.char').forEach(e=>e.classList.remove('show'));if(id)document.getElementById(id).classList.add('show')}
+function render(){const q=talks[day][stage];showChar(q.c);$('#name').textContent=q.n;$('#dialog').textContent=q.t;$('#choices').innerHTML='';q.o.forEach((text,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=()=>choose(i);$('#choices').appendChild(b)})}
+function choose(i){history.push(i);hearts+=i===0?1:Math.random()<.45?1:0;$('#hearts').textContent=hearts;stage++;if(stage>=3){day++;stage=0;if(day>3)return finish()}setTimeout(render,120)}
+function finish(){showChar('monika');$('#name').textContent='Моника';let title,text;if(hearts>=6){title='Светлое продолжение';text='Ты сумел стать частью клуба по-настоящему. Каждая история получила своё место, а обложки ещё ждут новых томов.'}else if(history[4]===0||history[8]===0){title='Тайна книги';text='Последний лист оказался пустым. Но в зеркальной поверхности букв ты заметил обещание: завтра клуб соберётся снова.'}else{title='Обычный, но особенный день';text='Клуб закрывается до завтра. Несмотря на промахи и неловкости, у каждого появилось маленькое чувство надёжности.'}$('#endTitle').textContent=title;$('#endText').textContent=text;$('#ending').style.display='flex'}
+$('#play').onclick=()=>{$('#start').classList.add('hidden');render()};$('#again').onclick=()=>{hearts=0;day=1;stage=0;history=[];$('#hearts').textContent='0';$('#day').textContent='1';$('#ending').style.display='none';render()};
+</script>
+</body>
+</html>
